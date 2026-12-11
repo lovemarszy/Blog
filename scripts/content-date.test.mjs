@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
-import { parseContentDate } from '../lib/content-date.mjs'
+import { formatContentDate, parseContentDate } from '../lib/content-date.mjs'
 
 test('article dates retain the same day across build time zones', () => {
   const moduleUrl = new URL('../lib/content-date.mjs', import.meta.url).href
@@ -46,4 +46,15 @@ test('missing dates and ambiguous timestamps are rejected; explicit timestamps r
     '2026-01-03T00:00:00.000Z',
   )
   assert.equal(parseContentDate(new Date('invalid')), null)
+})
+
+test('displayed dates use one YYYY/MM/DD format across pages', () => {
+  assert.equal(formatContentDate('2023/12/31'), '2023/12/31')
+  assert.equal(formatContentDate('2023/2/7'), '2023/02/07')
+  assert.equal(formatContentDate('2023-02-09'), '2023/02/09')
+  assert.equal(formatContentDate('2023-12-31T00:00:00.000Z'), '2023/12/31')
+  assert.equal(formatContentDate(new Date('2026-01-03T00:00:00Z')), '2026/01/03')
+  for (const value of [undefined, null, '', 'invalid', '2023/02/29']) {
+    assert.equal(formatContentDate(value), '', String(value))
+  }
 })

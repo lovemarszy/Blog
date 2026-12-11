@@ -3,6 +3,7 @@ import Link from 'next/link'
 import ContentWrapper from '../../../components/content-wrapper'
 import { getAllPosts, getAllTags } from '../../../lib/posts'
 import { createMetadata } from '../../../lib/metadata'
+import { formatContentDate } from '../../../lib/content-date.mjs'
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -45,15 +46,7 @@ export default async function TagPage({ params }: Props) {
                     {post.title}
                   </Link>
                 </h3>
-                <div className="mb-2 text-sm text-gray-500">
-                  {post.date &&
-                    new Date(post.date).toLocaleDateString('zh-CN', {
-                      timeZone: 'UTC',
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                </div>
+                <div className="mb-2 text-sm text-gray-500">{formatContentDate(post.date)}</div>
                 <p className="leading-relaxed text-gray-600 dark:text-gray-400">
                   {post.description}
                 </p>

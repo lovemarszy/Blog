@@ -1,16 +1,12 @@
 import Link from 'next/link'
 import { getAllPosts } from '../lib/posts'
+import { formatContentDate } from '../lib/content-date.mjs'
 
 const BlogIndex = () => {
   const sortedPages = getAllPosts()
   return sortedPages.map(page => {
     const title = page.title
-    const date = new Date(page.date || '').toLocaleDateString('zh-CN', {
-      timeZone: 'UTC',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    })
+    const date = formatContentDate(page.date)
 
     return (
       <div key={`/posts/${page.slug}`}>

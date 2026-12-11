@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { FaRss } from 'react-icons/fa'
 import { MdEmail } from 'react-icons/md'
 
@@ -17,7 +16,7 @@ export default function Footer() {
         >
           <MdEmail />
         </a>
-        <Link
+        <a
           href="/feed.xml"
           target="_blank"
           rel="noopener noreferrer"
@@ -25,7 +24,7 @@ export default function Footer() {
           className="transition-colors hover:text-gray-600"
         >
           <FaRss />
-        </Link>
+        </a>
       </div>
       <small className="mt-32 block text-p-light dark:text-inherit">
         <div className="mb-2">
