@@ -6,4 +6,5 @@ export interface ContentMetadata {
   author?: string
   tags?: string[]
   image?: string
+  ogTheme?: string
 }

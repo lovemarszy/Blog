@@ -2,6 +2,7 @@ import { promises as fs } from 'fs'
 import { join } from 'path'
 import { parseFrontMatter } from '../lib/frontmatter.mjs'
 import { parseContentDate } from '../lib/content-date.mjs'
+import { OG_THEMES, parseOgTheme } from '../lib/og-theme.mjs'
 
 const postsDir = join(process.cwd(), 'content/posts')
 
@@ -35,6 +36,14 @@ const validate = async () => {
     const tags = getTags(data)
     if (tags.length === 0 || tags.some(tag => typeof tag !== 'string' || tag.trim() === '')) {
       errors.push(`${prefix}: missing tag/tags`)
+    }
+
+    // 没写或留空 = 默认主题；写了就必须是可用的主题名。
+    const hasOgTheme = data.ogTheme != null && String(data.ogTheme).trim() !== ''
+    if (hasOgTheme && !parseOgTheme(data.ogTheme)) {
+      errors.push(
+        `${prefix}: unknown ogTheme "${data.ogTheme}" (use one of: ${OG_THEMES.join(', ')})`,
+      )
     }
   }
 
