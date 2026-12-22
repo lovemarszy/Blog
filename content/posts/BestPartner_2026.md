@@ -4,7 +4,7 @@ date: 2026/12/22
 description: Powered by Claude
 tag: 坐下聊聊
 author: Marszy
-image: 'https://image.loveur.life/20261222235900188.webp'
+image: 'https://image.loveur.life/BestPartner_2026.webp'
 ogTheme: pixel
 ---
 
