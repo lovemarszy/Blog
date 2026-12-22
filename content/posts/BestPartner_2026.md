@@ -2,9 +2,10 @@
 title: 和最佳伙伴的2026
 date: 2026/12/22
 description: Powered by Claude
-tag: 坐下聊聊
+tags:
+  - 坐下聊聊
 author: Marszy
-image: 'https://image.loveur.life/BestPartner_2026.webp'
+image: 'https://image.loveur.life/BestPartner2026_cover.webp'
 ogTheme: pixel
 ---
 
