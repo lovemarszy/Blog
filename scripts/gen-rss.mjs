@@ -54,7 +54,9 @@ async function generate() {
 
       feed.item({
         title: post.title,
-        url: `/posts/${post.slug}`,
+        url: `https://blog.loveur.life/posts/${post.slug}`,
+        // 沿用旧标识，避免阅读器把旧文章当成新文章重新推送。
+        guid: `/posts/${post.slug}`,
         date: post.date,
         description: post.description,
         author: post.author || 'Marszy',

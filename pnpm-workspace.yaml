@@ -24,6 +24,10 @@ overrides:
   'next>postcss': '>=8.5.28 <9.0.0'
   source-map-js: '>=1.2.2 <2.0.0'
   # 这两项安全修复单独验收，避免混入框架升级。
-  '@tailwindcss/typography>postcss-selector-parser': '>=7.1.6 <8.0.0'
+  '@tailwindcss/typography>postcss-selector-parser': '>=7.1.8 <8.0.0'
   katex: '>=0.18.2 <0.19.0'
   'semver@6': '>=6.3.2 <7.0.0'
+  es-toolkit: '>=1.53.1 <2.0.0'
+  # 这两个版本起使用已修复的 parse5 8.x；不要单独强升 parse5，旧版 hast-util-raw 会构建失败。
+  hast-util-raw: '>=9.2.2 <10.0.0'
+  hast-util-from-html: '>=2.1.0 <3.0.0'
